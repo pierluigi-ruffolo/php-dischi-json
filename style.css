@@ -1,0 +1,16 @@
+header {
+  height: 80px;
+  background-color: black;
+  padding: 10px;
+}
+
+header img {
+  height: 100%;
+}
+
+main {
+  height: calc(100vh - 80px);
+  background-color: burlywood;
+  overflow: auto;
+  scrollbar-width: none;
+}
