@@ -67,10 +67,16 @@ require_once __DIR__ . "/server.php";
         </div>
         <div class="container">
             <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-5">
-                <?php foreach ($dischi_array as $disco) { ?>
+                <?php foreach ($dischi_array as $disco) {
+                    $cheked_img = $disco["poster"];
+                    if ($cheked_img === "") {
+                        $cheked_img = "./img/default.png";
+                    }
+
+                ?>
                     <div class="col">
                         <div class="card h-100 shadow-sm">
-                            <img src="<?php echo $disco['poster']; ?>" class="card-img-top" alt="<?php echo $disco['title']; ?>">
+                            <img src="<?php echo $cheked_img; ?>" class="card-img-top" alt="<?php echo $disco['title']; ?>">
 
                             <div class="card-body text-center d-flex flex-column">
                                 <h5 class="card-title fw-bold"><?php echo $disco['title']; ?></h5>
