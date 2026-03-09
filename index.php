@@ -57,7 +57,11 @@ require_once __DIR__ . "/server.php";
                                     <button type="submit" class="btn btn-dark btn-lg px-5 shadow-sm">
                                         Aggiungi alla Collezione
                                     </button>
-                                    <span><?php echo $error ?></span>
+                                    <?php if ($error !== "") { ?>
+                                        <div class="alert alert-danger mt-3" role="alert">
+                                            <?php echo $error; ?>
+                                        </div>
+                                    <?php }; ?>
                                 </div>
                             </form>
                         </div>

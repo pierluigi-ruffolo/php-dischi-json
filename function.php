@@ -6,7 +6,7 @@ $year = $_POST["year"] ?? null;
 $genre = $_POST["genre"] ?? null;
 $poster = $_POST["poster"] ?? null;
 $error = "";
-if ($title !== null && $author !== null &&  $year !== null &&  $genre !== null) {
+if ($title !== null) {
     if ($title === "" || $author === "" || $year === "" || $genre === "") {
         $error = "I campi titolo, autore,  anno e genere sono obligatori";
     } else {
@@ -15,5 +15,6 @@ if ($title !== null && $author !== null &&  $year !== null &&  $genre !== null) 
         $dischi_list[] = ["title" => $title, "author" => $author, "year" => $year, "genre" => $genre, "poster" => $poster];
         $convert_json = json_encode($dischi_list);
         file_put_contents('dischi.json', $convert_json);
+        header("Location: index.php");
     }
 }
